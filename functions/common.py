@@ -612,11 +612,13 @@ def get_job_listing(model_class, serializer_class, request):
     try:
         q_filters = Q()
 
-        categories = request.GET.getlist("category")
-        job_types = request.GET.getlist("jobType")
-        experience_levels = request.GET.getlist("experience")
-        date_posted_filters = request.GET.getlist("datePosted")
-        search_filters = request.GET.getlist("search")
+        categories = request.GET.getlist('category')
+        job_types = request.GET.getlist('jobType')
+        experience_levels = request.GET.getlist('experience')
+        date_posted_filters = request.GET.getlist('datePosted')
+        search_filters = request.GET.getlist('search')
+        location_filters = request.GET.getlist('location')
+        salary_filters = request.GET.getlist('salary')
 
         if categories:
             q_filters &= Q(role__in=categories)
@@ -630,9 +632,24 @@ def get_job_listing(model_class, serializer_class, request):
         if experience_levels:
             q_filters &= Q(jd_fk_ji__experience__in=experience_levels)
 
+        if location_filters:
+            loc = location_filters[0].strip()
+            q_filters &= (
+                Q(jd_fk_ji__city__icontains=loc) |
+                Q(jd_fk_ji__state__icontains=loc) |
+                Q(jd_fk_ji__country__icontains=loc)
+            )
+
+        if salary_filters:
+            try:
+                min_s, max_s = map(int, salary_filters[0].split('-'))
+                q_filters &= Q(max_salary__gte=min_s, min_salary__lte=max_s)
+            except Exception:
+                pass
+
         if date_posted_filters:
             now = timezone.now()
-            if "Last_Hour" in date_posted_filters:
+            if 'Last_Hour' in date_posted_filters:
                 q_filters &= Q(created_date__gte=now - timedelta(hours=1))
             elif "Last_24_Hours" in date_posted_filters:
                 q_filters &= Q(created_date__gte=now - timedelta(days=1))

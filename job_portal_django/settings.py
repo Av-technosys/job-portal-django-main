@@ -49,7 +49,7 @@ CORS_ALLOWED_ORIGINS = [
     "https://job-portal-django.vercel.app",
     "https://job-portal-nextjs.vercel.app",
     "https://jobportal.avtechnosys.com",
-    "https://job-portal-nextjs-pied.vercel.app/"
+    "https://job-portal-nextjs-pied.vercel.app"
 ]
 
 cred = credentials.Certificate("./job_portal_django/account-key.json")
