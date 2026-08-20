@@ -86,6 +86,7 @@ def application_assessment_scores(request, application_id):
 
     attempts = Attempt.objects.filter(
         user_id=application.student_id,
+        subject__is_paid=True
     ).select_related("subject", "assessment_session").order_by("-updated_at", "-id")
 
     response_data = []
