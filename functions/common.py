@@ -558,10 +558,11 @@ def filters(request):
 
 
 def exlcude(request, instances):
-    if "list_jobs" in request.path:
-        if is_job_seeker(request=request):
-            # Exludes jobs which are already applied by the logged in user
-            return instances.exclude(job_id_applied__student=request.user.id)
+    # Do not exclude applied jobs from the home page list
+    # if "list_jobs" in request.path:
+    #     if is_job_seeker(request=request):
+    #         # Exludes jobs which are already applied by the logged in user
+    #         return instances.exclude(job_id_applied__student=request.user.id)
     return instances
 
 
@@ -659,6 +660,9 @@ def get_job_listing(model_class, serializer_class, request):
                 q_filters &= Q(created_date__gte=now - timedelta(days=30))
             elif "All" in date_posted_filters:
                 pass
+
+        # Ensure only active jobs are shown to job seekers in the public listing
+        q_filters &= Q(status="active")
 
         instances = model_class.objects.filter(q_filters).distinct()
 

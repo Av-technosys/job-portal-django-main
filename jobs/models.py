@@ -26,7 +26,7 @@ class JobInfo(models.Model):
     job_level = models.CharField(max_length=100, choices=JOB_LEVEL_CHOICES)
     vacancies = models.PositiveIntegerField()
     status = models.CharField(
-        default=JOB_POST_STATUS_FEILDS[0][0], choices=JOB_POST_STATUS_FEILDS
+        max_length=20, default=JOB_POST_STATUS_FEILDS[0][0], choices=JOB_POST_STATUS_FEILDS
     )
     expired_at = models.DateField(null=True, blank=True)
     created_date = models.DateTimeField(auto_now_add=True)

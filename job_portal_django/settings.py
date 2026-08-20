@@ -31,7 +31,9 @@ SECRET_KEY = "django-insecure-vsces(rrqaxqgd#@j=pn(8$s(8ii*zr)dy3l(p4)db*e@n$&_%
 DEBUG = True
 
 ALLOWED_HOSTS = [
+    "*",
     ".vercel.app",
+    "192.168.1.23",
     "127.0.0.1",
     "localhost",
     "aws-0-ap-southeast-1.pooler.supabase.com",
@@ -44,6 +46,7 @@ ALLOWED_HOSTS = [
 ]
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
+    "http://192.168.1.23:3000",
     "https://job-portal-django-main.onrender.com",
     "https://job-portal-next-ten.vercel.app",
     "https://job-portal-django.vercel.app",
@@ -124,13 +127,13 @@ DATABASES = {
     #     "PORT": "5432",
     # },
     "default": {
-            "ENGINE": "django.db.backends.postgresql",
-            "NAME": "postgres",
-            "USER": "postgres.fgqjqliozikyzqnwxpho",
-            "PASSWORD": "Avtechnosys@123",
-            "HOST": "aws-1-ap-south-1.pooler.supabase.com",
-            "PORT": "6543",
-        }
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": "postgres",
+        "USER": "postgres.tsfmxkmaeutoglnqdgky",
+        "PASSWORD": "Job_app@123",
+        "HOST": "aws-1-ap-northeast-2.pooler.supabase.com",
+        "PORT": "6543",
+    }
 
     # "default": {
     #     "ENGINE": "django.db.backends.postgresql",
